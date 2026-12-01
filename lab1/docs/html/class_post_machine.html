@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.14.0"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Tic-Tac-Toe: PostMachine Class Reference</title>
+<title>Lab 1: TicTacToe &amp; PostMachine: PostMachine Class Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -26,7 +26,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">Tic-Tac-Toe
+   <div id="projectname">Lab 1: TicTacToe &amp; PostMachine
    </div>
   </td>
  </tr>
@@ -92,34 +92,56 @@ $(function(){initNavTree('class_post_machine.html','','class_post_machine-member
 </div><!--header-->
 <div class="contents">
 
+<p>Класс машины Поста с лентой целых чисел.  
+ <a href="#details">More...</a></p>
+
 <p><code>#include &lt;<a class="el" href="_post_machine_8h_source.html">PostMachine.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
 <tr class="memitem:a6950a494341fa935a25f71ca30822d34" id="r_a6950a494341fa935a25f71ca30822d34"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a6950a494341fa935a25f71ca30822d34">PostMachine</a> ()</td></tr>
+<tr class="memdesc:a6950a494341fa935a25f71ca30822d34"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор по умолчанию. Создаёт ленту из 10 нулей, головка на позиции 0, машина не остановлена.  <br /></td></tr>
 <tr class="memitem:ab2aa3285df2475c5fa61cf730e92fb31" id="r_ab2aa3285df2475c5fa61cf730e92fb31"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab2aa3285df2475c5fa61cf730e92fb31">PostMachine</a> (const std::vector&lt; int &gt; &amp;initialTape, int startPos)</td></tr>
+<tr class="memdesc:ab2aa3285df2475c5fa61cf730e92fb31"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор с начальной лентой и позицией головки.  <br /></td></tr>
 <tr class="memitem:a70a2defc0704f58c90816a30cec11055" id="r_a70a2defc0704f58c90816a30cec11055"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a70a2defc0704f58c90816a30cec11055">PostMachine</a> (const <a class="el" href="class_post_machine.html">PostMachine</a> &amp;other)</td></tr>
+<tr class="memdesc:a70a2defc0704f58c90816a30cec11055"><td class="mdescLeft">&#160;</td><td class="mdescRight">Конструктор копирования.  <br /></td></tr>
 <tr class="memitem:ab65280df40c90e7fb921dc04c13b0bf1" id="r_ab65280df40c90e7fb921dc04c13b0bf1"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ab65280df40c90e7fb921dc04c13b0bf1">~PostMachine</a> ()</td></tr>
+<tr class="memdesc:ab65280df40c90e7fb921dc04c13b0bf1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Деструктор.  <br /></td></tr>
 <tr class="memitem:abeeb4440d54312c7f6922eb90b1683cf" id="r_abeeb4440d54312c7f6922eb90b1683cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="class_post_machine.html">PostMachine</a> &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abeeb4440d54312c7f6922eb90b1683cf">operator=</a> (const <a class="el" href="class_post_machine.html">PostMachine</a> &amp;other)</td></tr>
+<tr class="memdesc:abeeb4440d54312c7f6922eb90b1683cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Оператор присваивания копированием.  <br /></td></tr>
 <tr class="memitem:a219d0f8a7ed00e35ec7f40328693fe36" id="r_a219d0f8a7ed00e35ec7f40328693fe36"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a219d0f8a7ed00e35ec7f40328693fe36">operator==</a> (const <a class="el" href="class_post_machine.html">PostMachine</a> &amp;other) const</td></tr>
+<tr class="memdesc:a219d0f8a7ed00e35ec7f40328693fe36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Оператор сравнения на равенство.  <br /></td></tr>
 <tr class="memitem:a079dcad3248dce767215e148f58ac9ae" id="r_a079dcad3248dce767215e148f58ac9ae"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a079dcad3248dce767215e148f58ac9ae">operator!=</a> (const <a class="el" href="class_post_machine.html">PostMachine</a> &amp;other) const</td></tr>
+<tr class="memdesc:a079dcad3248dce767215e148f58ac9ae"><td class="mdescLeft">&#160;</td><td class="mdescRight">Оператор сравнения на неравенство.  <br /></td></tr>
 <tr class="memitem:a0980cf86e33367a292931e46f4fb7ad2" id="r_a0980cf86e33367a292931e46f4fb7ad2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a0980cf86e33367a292931e46f4fb7ad2">moveLeft</a> ()</td></tr>
+<tr class="memdesc:a0980cf86e33367a292931e46f4fb7ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сдвигает головку влево. Если головка не на нулевой позиции — уменьшает её индекс. На нулевой позиции лента расширяется влево (ячейка вставляется в начало). Игнорируется, если машина остановлена.  <br /></td></tr>
 <tr class="memitem:ac8335c740138f8f4c430d76fba8dd97a" id="r_ac8335c740138f8f4c430d76fba8dd97a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#ac8335c740138f8f4c430d76fba8dd97a">moveRight</a> ()</td></tr>
+<tr class="memdesc:ac8335c740138f8f4c430d76fba8dd97a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Сдвигает головку вправо. Если головка выходит за правую границу — лента расширяется на одну ячейку. Игнорируется, если машина остановлена.  <br /></td></tr>
 <tr class="memitem:a2ad24165b79d51f189af0dafd5570bba" id="r_a2ad24165b79d51f189af0dafd5570bba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a2ad24165b79d51f189af0dafd5570bba">write</a> (int value)</td></tr>
+<tr class="memdesc:a2ad24165b79d51f189af0dafd5570bba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Записывает значение в ячейку под головкой.  <br /></td></tr>
 <tr class="memitem:adbdd88b53ab384b77d3ef7bc44c94aba" id="r_adbdd88b53ab384b77d3ef7bc44c94aba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#adbdd88b53ab384b77d3ef7bc44c94aba">halt</a> ()</td></tr>
+<tr class="memdesc:adbdd88b53ab384b77d3ef7bc44c94aba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Останавливает машину. После остановки команды сдвига и записи игнорируются.  <br /></td></tr>
 <tr class="memitem:a5e7719b753b961f33c13fb4afcb884af" id="r_a5e7719b753b961f33c13fb4afcb884af"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5e7719b753b961f33c13fb4afcb884af">getHeadPos</a> () const</td></tr>
+<tr class="memdesc:a5e7719b753b961f33c13fb4afcb884af"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает позицию головки.  <br /></td></tr>
 <tr class="memitem:a646280e2fadc52f7f4f982bf909c2393" id="r_a646280e2fadc52f7f4f982bf909c2393"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a646280e2fadc52f7f4f982bf909c2393">getCell</a> (int index) const</td></tr>
+<tr class="memdesc:a646280e2fadc52f7f4f982bf909c2393"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает значение ячейки по индексу.  <br /></td></tr>
 <tr class="memitem:abbf70590c1bface89ce0bad2264d67f9" id="r_abbf70590c1bface89ce0bad2264d67f9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#abbf70590c1bface89ce0bad2264d67f9">isHalted</a> () const</td></tr>
+<tr class="memdesc:abbf70590c1bface89ce0bad2264d67f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Проверяет, остановлена ли машина.  <br /></td></tr>
 <tr class="memitem:a9b081079f753e003d9c484dbaa0cd0d2" id="r_a9b081079f753e003d9c484dbaa0cd0d2"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a9b081079f753e003d9c484dbaa0cd0d2">getTapeSize</a> () const</td></tr>
+<tr class="memdesc:a9b081079f753e003d9c484dbaa0cd0d2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Возвращает текущий размер ленты.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-friends" class="groupheader"><a id="friends" name="friends"></a>
 Friends</h2></td></tr>
 <tr class="memitem:af4d4d94e91af2001f5e020e6d505f889" id="r_af4d4d94e91af2001f5e020e6d505f889"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#af4d4d94e91af2001f5e020e6d505f889">operator&lt;&lt;</a> (std::ostream &amp;os, const <a class="el" href="class_post_machine.html">PostMachine</a> &amp;machine)</td></tr>
+<tr class="memdesc:af4d4d94e91af2001f5e020e6d505f889"><td class="mdescLeft">&#160;</td><td class="mdescRight">Оператор вывода машины в поток. Печатает ленту, выделяя ячейку под головкой квадратными скобками, и состояние (HALTED или RUNNING).  <br /></td></tr>
 <tr class="memitem:a5f2eaa6efb67b86c26fb012494043e53" id="r_a5f2eaa6efb67b86c26fb012494043e53"><td class="memItemLeft" align="right" valign="top">std::istream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="#a5f2eaa6efb67b86c26fb012494043e53">operator&gt;&gt;</a> (std::istream &amp;is, <a class="el" href="class_post_machine.html">PostMachine</a> &amp;machine)</td></tr>
+<tr class="memdesc:a5f2eaa6efb67b86c26fb012494043e53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Оператор ввода машины из потока. Ожидает размер ленты, позицию головки и затем элементы ленты.  <br /></td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Detailed Description</h2>
-<div class="textblock">
-<p class="definition">Definition at line <a class="el" href="_post_machine_8h_source.html#l00007">7</a> of file <a class="el" href="_post_machine_8h_source.html">PostMachine.h</a>.</p>
+<div class="textblock"><p>Класс машины Поста с лентой целых чисел. </p>
+<p>Хранит ленту ячеек, позицию головки и признак остановки. Лента эмулируется вектором: при выходе за правый край она растёт (push_back), при сдвиге влево с нулевой позиции — расширяется влево (insert). Класс не знает ничего о пользовательском интерфейсе — только логика машины. </p>
+
+<p class="definition">Definition at line <a class="el" href="_post_machine_8h_source.html#l00016">16</a> of file <a class="el" href="_post_machine_8h_source.html">PostMachine.h</a>.</p>
 </div><a name="doc-constructors" id="doc-constructors"></a><h2 id="header-doc-constructors" class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a6950a494341fa935a25f71ca30822d34" name="a6950a494341fa935a25f71ca30822d34"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6950a494341fa935a25f71ca30822d34">&#9670;&#160;</a></span>PostMachine() <span class="overload">[1/3]</span></h2>
@@ -135,6 +157,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Конструктор по умолчанию. Создаёт ленту из 10 нулей, головка на позиции 0, машина не остановлена. </p>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00003">3</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -159,6 +183,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Конструктор с начальной лентой и позицией головки. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">initialTape</td><td>Начальное содержимое ленты. </td></tr>
+    <tr><td class="paramname">startPos</td><td>Начальная позиция головки. Отрицательное значение зажимается в 0, значение за правым краем расширяет ленту до startPos + 1. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00005">5</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -178,6 +211,14 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Конструктор копирования. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>Машина, с которой снимается копия. </td></tr>
+  </table>
+  </dd>
+</dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00011">11</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -196,6 +237,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Деструктор. </p>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00014">14</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -217,6 +260,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Возвращает значение ячейки по индексу. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">index</td><td>Индекс ячейки. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Значение ячейки или 0, если индекс за пределами ленты. </dd></dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00082">82</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -235,6 +287,9 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Возвращает позицию головки. </p>
+<dl class="section return"><dt>Returns</dt><dd>Индекс ячейки под головкой. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00078">78</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -255,6 +310,9 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Возвращает текущий размер ленты. </p>
+<dl class="section return"><dt>Returns</dt><dd>Количество ячеек ленты. </dd></dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00080">80</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -273,6 +331,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Останавливает машину. После остановки команды сдвига и записи игнорируются. </p>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00077">77</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -293,6 +353,9 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Проверяет, остановлена ли машина. </p>
+<dl class="section return"><dt>Returns</dt><dd>true, если машина остановлена. </dd></dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00079">79</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -311,6 +374,8 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Сдвигает головку влево. Если головка не на нулевой позиции — уменьшает её индекс. На нулевой позиции лента расширяется влево (ячейка вставляется в начало). Игнорируется, если машина остановлена. </p>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00055">55</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -331,6 +396,8 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Сдвигает головку вправо. Если головка выходит за правую границу — лента расширяется на одну ячейку. Игнорируется, если машина остановлена. </p>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00064">64</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -349,6 +416,15 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Оператор сравнения на неравенство. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>Машина для сравнения. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true, если машины различаются. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00029">29</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -369,6 +445,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Оператор присваивания копированием. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>Машина-источник. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ссылка на текущий объект. </dd></dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00016">16</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -388,6 +473,15 @@ Friends</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
+<p>Оператор сравнения на равенство. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">other</td><td>Машина для сравнения. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>true, если совпадают лента, позиция головки и признак остановки. </dd></dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00025">25</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -406,6 +500,14 @@ Friends</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Записывает значение в ячейку под головкой. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">value</td><td>Значение 0 или 1; другие значения игнорируются. Вызов после остановки машины также игнорируется. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00072">72</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
@@ -439,6 +541,16 @@ Friends</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
+<p>Оператор вывода машины в поток. Печатает ленту, выделяя ячейку под головкой квадратными скобками, и состояние (HALTED или RUNNING). </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">os</td><td>Поток вывода. </td></tr>
+    <tr><td class="paramname">machine</td><td>Машина для вывода. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ссылка на поток. </dd></dl>
+
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00033">33</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 
 </div>
@@ -469,6 +581,16 @@ Friends</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
+
+<p>Оператор ввода машины из потока. Ожидает размер ленты, позицию головки и затем элементы ленты. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">is</td><td>Поток ввода. </td></tr>
+    <tr><td class="paramname">machine</td><td>Машина, в которую считывается состояние. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Ссылка на поток. </dd></dl>
 
 <p class="definition">Definition at line <a class="el" href="_post_machine_8cpp_source.html#l00042">42</a> of file <a class="el" href="_post_machine_8cpp_source.html">PostMachine.cpp</a>.</p>
 

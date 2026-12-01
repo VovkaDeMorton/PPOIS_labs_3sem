@@ -24,7 +24,7 @@
 */
 var NAVTREE =
 [
-  [ "Tic-Tac-Toe", "index.html", [
+  [ "Lab 1: TicTacToe & PostMachine", "index.html", [
     [ "Classes", "annotated.html", [
       [ "Class List", "annotated.html", "annotated_dup" ],
       [ "Class Index", "classes.html", null ],
