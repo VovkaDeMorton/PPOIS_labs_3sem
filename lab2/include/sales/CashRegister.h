@@ -32,4 +32,5 @@ private:
     std::shared_ptr<Store> store_;
     std::shared_ptr<Cashier> cashier_;
     double balance_;
+    bool open_;
 };
