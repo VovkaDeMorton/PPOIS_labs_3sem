@@ -83,6 +83,8 @@ index-sort-l.html
 # отчёты покрытия, случайно сгенерированные внутри исходников
 lab1/src/*.html
 lab1/tests/*.html
+lab2/src/*.html
+lab2/tests/*.html
 
 # OS / editor junk
 Thumbs.db

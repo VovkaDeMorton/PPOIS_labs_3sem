@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['accruepoints_0',['accruePoints',['../class_loyalty_card.html#a813557fca5749a937e6bc48c75923ac4',1,'LoyaltyCard']]],
+  ['addcashregister_1',['addCashRegister',['../class_store.html#a36e27eda2a2e045cf99765aa7cf436c7',1,'Store']]],
+  ['addemployee_2',['addEmployee',['../class_store.html#a3428ee972d94cc161544088e7e8562cb',1,'Store']]],
+  ['addexpense_3',['addExpense',['../class_expense_tracker.html#a85c54e63e73013ee675ec4e6b5e24b9e',1,'ExpenseTracker']]],
+  ['additem_4',['addItem',['../class_delivery.html#acb8435af38910132f6386ed10f57e6e3',1,'Delivery::addItem()'],['../class_storage_zone.html#aa5fffa65b3f7be6078c62a15d2cc56db',1,'StorageZone::addItem()'],['../class_basket.html#a27935c8fb5b5f4b4d50601a02d059930',1,'Basket::addItem()'],['../class_receipt.html#ad0f321a7d1ae46b4a08b7adfb2b67e63',1,'Receipt::addItem()'],['../class_return.html#aab9df1fc154d0b5c799c302c99eb8b25',1,'Return::addItem()']]],
+  ['addproduct_5',['addProduct',['../class_brand.html#a67fb0ee671c1e03f675a285782b7a614',1,'Brand::addProduct()'],['../class_product_category.html#a3b8aa7e95fbe03020150ea1e291ae778',1,'ProductCategory::addProduct()'],['../class_promotion.html#a98b47731e8bae9dc1db03136b93c5c06',1,'Promotion::addProduct()'],['../class_refrigerator.html#aa3650337f1335dd4ef8786e343a49a9f',1,'Refrigerator::addProduct()'],['../class_supplier.html#aa47022bad290b24677dc6da10e2fc71e',1,'Supplier::addProduct()'],['../class_store.html#a4d074668621a75f1c4277c5ba447936e',1,'Store::addProduct()']]],
+  ['addpurchase_6',['addPurchase',['../class_customer.html#a442b484bc222fe3543f709ce7d01b696',1,'Customer']]],
+  ['addreceipt_7',['addReceipt',['../class_sales_report.html#a82fce8a4dd933d34fb0b3d58e06c67cf',1,'SalesReport']]],
+  ['addrecord_8',['addRecord',['../class_inventory.html#a1bdbfa28140ee06c029fa7c33bbdd84d',1,'Inventory']]],
+  ['address_9',['Address',['../class_address.html#af577fb8235eea27dd84eb47d22935dfd',1,'Address']]],
+  ['addrule_10',['addRule',['../class_promotion.html#a516a610ec32552f382ee3000ec563162',1,'Promotion']]],
+  ['addsalary_11',['addSalary',['../class_payroll.html#abe17409d4fd60aad7185628065a58bf7',1,'Payroll']]],
+  ['addshift_12',['addShift',['../class_work_schedule.html#abc485a87dc242b68875570cacc0bf486',1,'WorkSchedule']]],
+  ['addstock_13',['addStock',['../class_warehouse.html#a1ba958db2331062c5ce932eea11a750f',1,'Warehouse']]],
+  ['addsubordinate_14',['addSubordinate',['../class_manager.html#add997a97e2ffe659ff587e4f64014d09',1,'Manager']]],
+  ['addzone_15',['addZone',['../class_warehouse.html#ab317d770e61a6812a93b2d74d7cc6f83',1,'Warehouse']]],
+  ['analytics_16',['Analytics',['../class_analytics.html#abe99a31761f16adab0edcdea757a6d8f',1,'Analytics']]],
+  ['apply_17',['apply',['../class_discount.html#a25ff961e7536072bfbb2d26fe8e4b34f',1,'Discount']]],
+  ['applybonus_18',['applyBonus',['../class_salary.html#a70a27b0e827634df2f3c94ec2cb54e62',1,'Salary']]],
+  ['applydiscount_19',['applyDiscount',['../class_price.html#aab064f40ee953eca7e3d34d2603f0488',1,'Price::applyDiscount()'],['../class_product.html#a70199db02ed190937f1a765346b7ac1e',1,'Product::applyDiscount()'],['../class_receipt_item.html#a828f86917d43878c7470fdc35859d11f',1,'ReceiptItem::applyDiscount()']]],
+  ['approvediscount_20',['approveDiscount',['../class_manager.html#aec4dbae360a4d47baeaa28cb46768c66',1,'Manager']]],
+  ['authorize_21',['authorize',['../class_payment_method.html#a4e61c9d79bd13b00e57280dd8b7b56a9',1,'PaymentMethod']]],
+  ['averagecheck_22',['averageCheck',['../class_sales_report.html#a706c7af457a240f6bf5b66dac9dbf749',1,'SalesReport']]]
+];
