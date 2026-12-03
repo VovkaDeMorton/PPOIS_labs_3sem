@@ -7,6 +7,11 @@
 #include <cctype>
 #include <ctime>
 
+#ifdef _WIN32
+#define WIN32_LEAN_AND_MEAN
+#include <windows.h>
+#endif
+
 #include "store/Address.h"
 #include "store/Store.h"
 #include "store/StoreBranch.h"
@@ -1556,6 +1561,10 @@ void exceptionsMenu(AppState& state) {
 }
 
 int main() {
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
     std::cout << "Демонстрационная программа «Минимаркет» (ЛР №2, вариант Б).\n";
     AppState state;
     seedDemoData(state);
