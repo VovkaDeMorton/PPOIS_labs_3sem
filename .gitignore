@@ -80,6 +80,11 @@ coverage_final/
 index-sort-f.html
 index-sort-l.html
 
+# служебные артефакты покрытия в lab2 (не часть проекта)
+lab2/cov*.txt
+lab2/cov*.info
+lab2/coverage_list.txt
+
 # отчёты покрытия, случайно сгенерированные внутри исходников
 lab1/src/*.html
 lab1/tests/*.html
