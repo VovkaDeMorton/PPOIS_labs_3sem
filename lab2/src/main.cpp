@@ -382,6 +382,7 @@ void seedDemoData(AppState& state) {
         product->setSupplier(state.supplier);
         category->addProduct(product);
         brand->addProduct(product);
+        state.store->addProduct(product);
         state.products.push_back(product);
         return product;
     };
