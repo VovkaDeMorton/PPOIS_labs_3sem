@@ -51,89 +51,89 @@
 
 ### Таблица классов
 
-| Класс | Поля | Методы | Ассоциации (связанные классы) |
-|---|---|---|---|
-| Person | 3 | 2 | Address |
-| Employee | 4 | 3 | Person, Store |
-| Cashier | 3 | 2 | Employee, CashRegister |
-| Manager | 3 | 2 | Employee, Store |
-| StoreDirector | 3 | 2 | Manager, Store |
-| WarehouseWorker | 3 | 2 | Employee, Warehouse |
-| Supplier | 3 | 2 | Address, Product |
-| Customer | 3 | 3 | LoyaltyCard, Receipt |
-| Store | 4 | 3 | Address, Product, Employee |
-| StoreBranch | 3 | 3 | Store, Address |
-| Address | 3 | 2 | — |
-| Product | 3 | 3 | ProductCategory, Supplier, Price |
-| ProductCategory | 3 | 3 | Product |
-| Brand | 3 | 2 | Product |
-| Barcode | 2 | 2 | Product |
-| Price | 3 | 3 | Product, Discount |
-| Discount | 3 | 2 | Product, Promotion |
-| Promotion | 3 | 2 | PromotionRule, Product |
-| PromotionRule | 3 | 2 | Promotion |
-| StockItem | 3 | 3 | Product, Warehouse |
-| Batch | 3 | 2 | Product, Delivery |
-| Warehouse | 3 | 3 | Address, StorageZone |
-| StorageZone | 3 | 2 | Warehouse |
-| Inventory | 3 | 2 | Warehouse, InventoryRecord |
-| InventoryRecord | 3 | 2 | StockItem, Inventory |
-| Delivery | 3 | 2 | Supplier, Warehouse, DeliveryItem |
-| DeliveryItem | 3 | 2 | Delivery, Product |
-| SupplierContract | 3 | 2 | Supplier, Store |
-| Receipt | 3 | 3 | Customer, Cashier, Payment |
-| ReceiptItem | 3 | 3 | Receipt, Product |
-| CashRegister | 3 | 3 | Store, Cashier |
-| Payment | 3 | 2 | Receipt, PaymentMethod |
-| PaymentMethod | 2 | 2 | — |
-| CardPayment | 3 | 2 | Payment, BankCard |
-| CashPayment | 3 | 2 | Payment |
-| BankCard | 3 | 2 | Customer, CardPayment |
-| Transaction | 3 | 2 | Payment, CashRegister |
-| Return | 3 | 2 | Receipt, ReceiptItem |
-| Basket | 3 | 2 | Customer, ReceiptItem |
-| Order | 3 | 3 | Customer, Basket, Delivery |
-| OnlineOrder | 3 | 2 | Order, Customer, Address |
-| LoyaltyProgram | 3 | 3 | LoyaltyCard, Customer |
-| LoyaltyCard | 3 | 3 | Customer, LoyaltyProgram |
-| Review | 3 | 2 | Customer, Product |
-| Complaint | 3 | 2 | Customer, Store |
-| SalesReport | 3 | 3 | Store, Receipt |
-| InventoryReport | 3 | 3 | Inventory, Warehouse |
-| Analytics | 3 | 3 | SalesReport, InventoryReport |
-| Expense | 3 | 2 | Store |
-| ExpenseTracker | 2 | 3 | Expense |
-| Payroll | 3 | 2 | Employee, Salary |
-| Salary | 3 | 2 | Employee, Payroll |
-| Shift | 3 | 2 | Employee, WorkSchedule |
-| WorkSchedule | 3 | 2 | Employee, Shift |
-| Equipment | 3 | 2 | Store |
-| Refrigerator | 3 | 2 | Equipment, Product |
-| Scales | 2 | 2 | Equipment |
-| Scanner | 2 | 2 | Equipment, Barcode |
-| Notification | 3 | 2 | Customer, Employee |
-| License | 3 | 2 | Store |
+| Класс | Путь к файлу | Поля | Методы | Ассоциации (связанные классы) |
+|---|---|---|---|---|
+| Person | `include/people/Person.h` | 3 | 2 | Address |
+| Employee | `include/people/Employee.h` | 4 | 3 | Person, Store |
+| Cashier | `include/people/Cashier.h` | 3 | 2 | Employee, CashRegister |
+| Manager | `include/people/Manager.h` | 3 | 2 | Employee, Store |
+| StoreDirector | `include/people/StoreDirector.h` | 3 | 2 | Manager, Store |
+| WarehouseWorker | `include/people/WarehouseWorker.h` | 3 | 2 | Employee, Warehouse |
+| Supplier | `include/people/Supplier.h` | 3 | 2 | Address, Product |
+| Customer | `include/people/Customer.h` | 3 | 3 | LoyaltyCard, Receipt |
+| Store | `include/store/Store.h` | 4 | 3 | Address, Product, Employee |
+| StoreBranch | `include/store/StoreBranch.h` | 3 | 3 | Store, Address |
+| Address | `include/store/Address.h` | 3 | 2 | — |
+| Product | `include/catalog/Product.h` | 3 | 3 | ProductCategory, Supplier, Price |
+| ProductCategory | `include/catalog/ProductCategory.h` | 3 | 3 | Product |
+| Brand | `include/catalog/Brand.h` | 3 | 2 | Product |
+| Barcode | `include/catalog/Barcode.h` | 2 | 2 | Product |
+| Price | `include/catalog/Price.h` | 3 | 3 | Product, Discount |
+| Discount | `include/catalog/Discount.h` | 3 | 2 | Product, Promotion |
+| Promotion | `include/catalog/Promotion.h` | 3 | 2 | PromotionRule, Product |
+| PromotionRule | `include/catalog/PromotionRule.h` | 3 | 2 | Promotion |
+| StockItem | `include/inventory/StockItem.h` | 3 | 3 | Product, Warehouse |
+| Batch | `include/inventory/Batch.h` | 3 | 2 | Product, Delivery |
+| Warehouse | `include/inventory/Warehouse.h` | 3 | 3 | Address, StorageZone |
+| StorageZone | `include/inventory/StorageZone.h` | 3 | 2 | Warehouse |
+| Inventory | `include/inventory/Inventory.h` | 3 | 2 | Warehouse, InventoryRecord |
+| InventoryRecord | `include/inventory/InventoryRecord.h` | 3 | 2 | StockItem, Inventory |
+| Delivery | `include/inventory/Delivery.h` | 3 | 2 | Supplier, Warehouse, DeliveryItem |
+| DeliveryItem | `include/inventory/DeliveryItem.h` | 3 | 2 | Delivery, Product |
+| SupplierContract | `include/inventory/SupplierContract.h` | 3 | 2 | Supplier, Store |
+| Receipt | `include/sales/Receipt.h` | 3 | 3 | Customer, Cashier, Payment |
+| ReceiptItem | `include/sales/ReceiptItem.h` | 3 | 3 | Receipt, Product |
+| CashRegister | `include/sales/CashRegister.h` | 3 | 3 | Store, Cashier |
+| Payment | `include/sales/Payment.h` | 3 | 2 | Receipt, PaymentMethod |
+| PaymentMethod | `include/sales/PaymentMethod.h` | 2 | 2 | — |
+| CardPayment | `include/sales/CardPayment.h` | 3 | 2 | Payment, BankCard |
+| CashPayment | `include/sales/CashPayment.h` | 3 | 2 | Payment |
+| BankCard | `include/sales/BankCard.h` | 3 | 2 | Customer, CardPayment |
+| Transaction | `include/sales/Transaction.h` | 3 | 2 | Payment, CashRegister |
+| Return | `include/sales/Return.h` | 3 | 2 | Receipt, ReceiptItem |
+| Basket | `include/sales/Basket.h` | 3 | 2 | Customer, ReceiptItem |
+| Order | `include/sales/Order.h` | 3 | 3 | Customer, Basket, Delivery |
+| OnlineOrder | `include/sales/OnlineOrder.h` | 3 | 2 | Order, Customer, Address |
+| LoyaltyProgram | `include/loyalty/LoyaltyProgram.h` | 3 | 3 | LoyaltyCard, Customer |
+| LoyaltyCard | `include/loyalty/LoyaltyCard.h` | 3 | 3 | Customer, LoyaltyProgram |
+| Review | `include/loyalty/Review.h` | 3 | 2 | Customer, Product |
+| Complaint | `include/loyalty/Complaint.h` | 3 | 2 | Customer, Store |
+| SalesReport | `include/finance/SalesReport.h` | 3 | 3 | Store, Receipt |
+| InventoryReport | `include/finance/InventoryReport.h` | 3 | 3 | Inventory, Warehouse |
+| Analytics | `include/finance/Analytics.h` | 3 | 3 | SalesReport, InventoryReport |
+| Expense | `include/finance/Expense.h` | 3 | 2 | Store |
+| ExpenseTracker | `include/finance/ExpenseTracker.h` | 2 | 3 | Expense |
+| Payroll | `include/finance/Payroll.h` | 3 | 2 | Employee, Salary |
+| Salary | `include/finance/Salary.h` | 3 | 2 | Employee, Payroll |
+| Shift | `include/finance/Shift.h` | 3 | 2 | Employee, WorkSchedule |
+| WorkSchedule | `include/finance/WorkSchedule.h` | 3 | 2 | Employee, Shift |
+| Equipment | `include/equipment/Equipment.h` | 3 | 2 | Store |
+| Refrigerator | `include/equipment/Refrigerator.h` | 3 | 2 | Equipment, Product |
+| Scales | `include/equipment/Scales.h` | 2 | 2 | Equipment |
+| Scanner | `include/equipment/Scanner.h` | 2 | 2 | Equipment, Barcode |
+| Notification | `include/services/Notification.h` | 3 | 2 | Customer, Employee |
+| License | `include/services/License.h` | 3 | 2 | Store |
 
 ## Исключения
 
 Все собственные исключения наследуются от базового класса `MarketException`,
 который, в свою очередь, наследуется от `std::runtime_error`.
 
-1. `MarketException` — базовое исключение домена.
-2. `ProductNotFoundException` — товар не найден.
-3. `OutOfStockException` — товара нет в наличии.
-4. `ExpiredProductException` — истёк срок годности.
-5. `InvalidPriceException` — некорректная цена.
-6. `InvalidDiscountException` — некорректная скидка.
-7. `InsufficientPaymentException` — недостаточно средств для оплаты.
-8. `InvalidCardException` — некорректная банковская карта.
-9. `CustomerNotFoundException` — покупатель не найден.
-10. `EmployeeNotFoundException` — сотрудник не найден.
-11. `ShiftConflictException` — конфликт смен.
-12. `InvalidQuantityException` — некорректное количество.
-13. `SupplierContractExpiredException` — истёк договор с поставщиком.
-14. `WarehouseCapacityException` — превышена вместимость склада.
-15. `InvalidBarcodeException` — некорректный штрихкод.
+1. `MarketException` (`include/exceptions/MarketException.h`) — базовое исключение домена.
+2. `ProductNotFoundException` (`include/exceptions/ProductNotFoundException.h`) — товар не найден.
+3. `OutOfStockException` (`include/exceptions/OutOfStockException.h`) — товара нет в наличии.
+4. `ExpiredProductException` (`include/exceptions/ExpiredProductException.h`) — истёк срок годности.
+5. `InvalidPriceException` (`include/exceptions/InvalidPriceException.h`) — некорректная цена.
+6. `InvalidDiscountException` (`include/exceptions/InvalidDiscountException.h`) — некорректная скидка.
+7. `InsufficientPaymentException` (`include/exceptions/InsufficientPaymentException.h`) — недостаточно средств для оплаты.
+8. `InvalidCardException` (`include/exceptions/InvalidCardException.h`) — некорректная банковская карта.
+9. `CustomerNotFoundException` (`include/exceptions/CustomerNotFoundException.h`) — покупатель не найден.
+10. `EmployeeNotFoundException` (`include/exceptions/EmployeeNotFoundException.h`) — сотрудник не найден.
+11. `ShiftConflictException` (`include/exceptions/ShiftConflictException.h`) — конфликт смен.
+12. `InvalidQuantityException` (`include/exceptions/InvalidQuantityException.h`) — некорректное количество.
+13. `SupplierContractExpiredException` (`include/exceptions/SupplierContractExpiredException.h`) — истёк договор с поставщиком.
+14. `WarehouseCapacityException` (`include/exceptions/WarehouseCapacityException.h`) — превышена вместимость склада.
+15. `InvalidBarcodeException` (`include/exceptions/InvalidBarcodeException.h`) — некорректный штрихкод.
 
 ## Ассоциации
 
