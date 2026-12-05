@@ -1,12 +1,26 @@
 name: C++ CI
 
+# Когда запускается:
+#  - push в main / lab1            -> прогон тестов + покрытие (job 1)
+#  - push тега вида v1.0, v2.1 ... -> всё выше + авто-сборка lab1_app.exe и РЕЛИЗ (job 2)
+#  - pull_request в main           -> прогон тестов + покрытие
+#  - workflow_dispatch             -> ручной запуск из вкладки Actions (собрать exe без релиза)
 on:
   push:
     branches: [ "main", "lab1" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+
+# Нужно, чтобы workflow имел право создать релиз и прикрепить к нему файлы.
+permissions:
+  contents: write
 
 jobs:
+  # =====================================================================
+  # 1) Тесты + покрытие кода (Linux)
+  # =====================================================================
   build-and-test:
     runs-on: ubuntu-latest
 
@@ -60,3 +74,66 @@ jobs:
       with:
         name: coverage-report
         path: lab1/build/coverage_final
+
+  # =====================================================================
+  # 2) Авто-релиз lab1 (Windows .exe)
+  #    Запускается при пуше тега v* (создаёт Release) и вручную
+  #    (workflow_dispatch -> только артефакт, без релиза).
+  # =====================================================================
+  release-windows:
+    name: Release lab1 (Windows .exe)
+    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout (код из коммита тега)
+        uses: actions/checkout@v4
+
+      - name: Установка MSYS2 (UCRT64: g++ + CMake + Ninja)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: >-
+            mingw-w64-ucrt-x86_64-gcc
+            mingw-w64-ucrt-x86_64-cmake
+            mingw-w64-ucrt-x86_64-ninja
+
+      - name: Configure (Release, статическая линковка)
+        shell: msys2 {0}
+        run: |
+          cmake -S lab1 -B lab1/build-release -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_CXX_FLAGS="-O2 -static" \
+            -DCMAKE_EXE_LINKER_FLAGS="-static"
+
+      - name: Build lab1_app
+        shell: msys2 {0}
+        run: cmake --build lab1/build-release --target lab1_app
+
+      - name: Подготовить артефакт (exe + sha256)
+        shell: msys2 {0}
+        run: |
+          mkdir -p dist
+          cp lab1/build-release/lab1_app.exe dist/lab1_app.exe
+          sha256sum dist/lab1_app.exe | tee dist/lab1_app.exe.sha256
+          ls -l dist
+
+      - name: Артефакт во вкладке Actions
+        uses: actions/upload-artifact@v4
+        with:
+          name: lab1_app-windows
+          path: |
+            dist/lab1_app.exe
+            dist/lab1_app.exe.sha256
+
+      - name: Создать/обновить GitHub Release и прикрепить exe
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/lab1_app.exe
+            dist/lab1_app.exe.sha256
+          generate_release_notes: true
+          body: |
+            Автоматически собранный артефакт лабораторной №1 (TicTacToe / PostMachine).
+            Запуск из консоли: `lab1_app.exe`
