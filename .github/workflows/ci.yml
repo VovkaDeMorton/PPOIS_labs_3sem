@@ -4,7 +4,7 @@ name: C++ CI
 #  - push в main / lab1            -> прогон тестов + покрытие (job 1)
 #  - push тега вида v1.0, v2.1 ... -> всё выше + авто-сборка lab1_app.exe и РЕЛИЗ (job 2)
 #  - pull_request в main           -> прогон тестов + покрытие
-#  - workflow_dispatch             -> ручной запуск из вкладки Actions (собрать exe без релиза)
+#  - workflow_dispatch             -> ручной запуск из вкладки Actions
 on:
   push:
     branches: [ "main", "lab1" ]
@@ -75,58 +75,26 @@ jobs:
         name: coverage-report
         path: lab1/build/coverage_final
 
-  # =====================================================================
-  # 2) Авто-релиз lab1 (Windows .exe)
-  #    Запускается при пуше тега v* (создаёт Release) и вручную
-  #    (workflow_dispatch -> только артефакт, без релиза).
-  # =====================================================================
   release-windows:
     name: Release lab1 (Windows .exe)
-    if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
+    if: startsWith(github.ref, 'refs/tags/')
     runs-on: windows-latest
-
     steps:
-      - name: Checkout (код из коммита тега)
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: "Установка MSYS2 (UCRT64: g++ + CMake + Ninja)"
-        uses: msys2/setup-msys2@v2
+      - uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
-          install: >-
-            mingw-w64-ucrt-x86_64-gcc
-            mingw-w64-ucrt-x86_64-cmake
-            mingw-w64-ucrt-x86_64-ninja
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
 
-      - name: Configure (Release, статическая линковка)
+      - name: Build lab1_app.exe (static)
         shell: msys2 {0}
         run: |
-          cmake -S lab1 -B lab1/build-release -G Ninja \
-            -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_CXX_FLAGS="-O2 -static" \
-            -DCMAKE_EXE_LINKER_FLAGS="-static"
+          cmake -S lab1 -B lab1/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-O2 -static" -DCMAKE_EXE_LINKER_FLAGS="-static"
+          cmake --build lab1/build-release --target lab1_app
 
-      - name: Build lab1_app
-        shell: msys2 {0}
-        run: cmake --build lab1/build-release --target lab1_app
-
-      - name: Подготовить артефакт (exe)
-        shell: msys2 {0}
-        run: |
-          mkdir -p dist
-          cp lab1/build-release/lab1_app.exe dist/lab1_app.exe
-          ls -l dist
-
-      - name: Артефакт во вкладке Actions
-        uses: actions/upload-artifact@v4
-        with:
-          name: lab1_app-windows
-          path: dist/lab1_app.exe
-
-      - name: Создать/обновить GitHub Release и прикрепить exe
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v2
         with:
           name: Lab 1 Release
-          files: dist/lab1_app.exe
+          files: lab1/build-release/lab1_app.exe
           body: Лабораторная работа №1 (lab1).
