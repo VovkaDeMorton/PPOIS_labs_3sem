@@ -89,7 +89,7 @@ jobs:
       - name: Checkout (код из коммита тега)
         uses: actions/checkout@v4
 
-      - name: Установка MSYS2 (UCRT64: g++ + CMake + Ninja)
+      - name: "Установка MSYS2 (UCRT64: g++ + CMake + Ninja)"
         uses: msys2/setup-msys2@v2
         with:
           msystem: UCRT64
