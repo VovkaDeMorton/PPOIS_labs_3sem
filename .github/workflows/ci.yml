@@ -127,8 +127,6 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
+          name: Lab 1 Release
           files: dist/lab1_app.exe
-          generate_release_notes: true
-          body: |
-            Автоматически собранный артефакт лабораторной №1 (TicTacToe / PostMachine).
-            Запуск из консоли: `lab1_app.exe`
+          body: Лабораторная работа №1 (lab1).
