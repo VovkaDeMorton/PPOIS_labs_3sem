@@ -110,29 +110,24 @@ jobs:
         shell: msys2 {0}
         run: cmake --build lab1/build-release --target lab1_app
 
-      - name: Подготовить артефакт (exe + sha256)
+      - name: Подготовить артефакт (exe)
         shell: msys2 {0}
         run: |
           mkdir -p dist
           cp lab1/build-release/lab1_app.exe dist/lab1_app.exe
-          sha256sum dist/lab1_app.exe | tee dist/lab1_app.exe.sha256
           ls -l dist
 
       - name: Артефакт во вкладке Actions
         uses: actions/upload-artifact@v4
         with:
           name: lab1_app-windows
-          path: |
-            dist/lab1_app.exe
-            dist/lab1_app.exe.sha256
+          path: dist/lab1_app.exe
 
       - name: Создать/обновить GitHub Release и прикрепить exe
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: |
-            dist/lab1_app.exe
-            dist/lab1_app.exe.sha256
+          files: dist/lab1_app.exe
           generate_release_notes: true
           body: |
             Автоматически собранный артефакт лабораторной №1 (TicTacToe / PostMachine).
