@@ -3,8 +3,14 @@ name: C++ CI
 on:
   push:
     branches: [ "main", "lab1", "lab2" ]
+    tags: [ "v*" ]
   pull_request:
     branches: [ "main" ]
+  workflow_dispatch:
+
+# Нужно, чтобы workflow имел право создать релиз и прикрепить к нему файлы.
+permissions:
+  contents: write
 
 jobs:
   build-and-test:
@@ -65,3 +71,27 @@ jobs:
       with:
         name: coverage-report-${{ matrix.lab }}
         path: ${{ matrix.lab }}/build/coverage_final
+
+  release-windows:
+    name: Release lab2 (Windows .exe)
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+
+      - name: Build lab2_app.exe (static)
+        shell: msys2 {0}
+        run: |
+          cmake -S lab2 -B lab2/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-O2 -static" -DCMAKE_EXE_LINKER_FLAGS="-static"
+          cmake --build lab2/build-release --target lab2_app
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Lab 2 Release
+          files: lab2/build-release/lab2_app.exe
+          body: Лабораторная работа №2 (lab2).
