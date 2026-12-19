@@ -1,13 +1,8 @@
 name: C++ CI
 
-# Когда запускается:
-#  - push в main / lab1            -> прогон тестов + покрытие (job 1)
-#  - push тега вида v1.0, v2.1 ... -> всё выше + авто-сборка lab1_app.exe и РЕЛИЗ (job 2)
-#  - pull_request в main           -> прогон тестов + покрытие
-#  - workflow_dispatch             -> ручной запуск из вкладки Actions
 on:
   push:
-    branches: [ "main", "lab1" ]
+    branches: [ "main", "lab1", "lab2" ]
     tags: [ "v*" ]
   pull_request:
     branches: [ "main" ]
@@ -18,11 +13,13 @@ permissions:
   contents: write
 
 jobs:
-  # =====================================================================
-  # 1) Тесты + покрытие кода (Linux)
-  # =====================================================================
   build-and-test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        lab: [ lab1, lab2 ]
+    name: ${{ matrix.lab }} — build, test, coverage
 
     steps:
     - uses: actions/checkout@v4
@@ -30,19 +27,31 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y cmake g++ libgtest-dev lcov
+        sudo apt-get install -y cmake g++ libgtest-dev lcov cppcheck
 
     - name: Configure CMake
-      run: cmake -S lab1 -B lab1/build
+      run: cmake -S ${{ matrix.lab }} -B ${{ matrix.lab }}/build
+
+    - name: Static analysis (cppcheck)
+      run: |
+        cppcheck --enable=warning,style,performance,portability \
+          --std=c++17 --inline-suppr --error-exitcode=1 \
+          --suppress=missingIncludeSystem --suppress=unusedFunction \
+          --suppress=useStlAlgorithm --suppress=constParameterCallback \
+          --suppress=passedByValue --suppress=duplInheritedMember \
+          --suppress=constVariablePointer --suppress=constParameterReference \
+          --suppress=noExplicitConstructor --suppress=returnByReference \
+          --suppress=throwInEntryPoint --suppress=functionStatic \
+          -I ${{ matrix.lab }}/include ${{ matrix.lab }}/src
 
     - name: Build
-      run: cmake --build lab1/build
+      run: cmake --build ${{ matrix.lab }}/build
 
     - name: Run Tests
-      run: cd lab1/build && ctest --output-on-failure
+      run: cd ${{ matrix.lab }}/build && ctest --output-on-failure
 
     - name: Coverage (console summary)
-      working-directory: lab1/build
+      working-directory: ${{ matrix.lab }}/build
       run: |
         lcov --capture --directory . --output-file coverage.info \
           --ignore-errors mismatch,inconsistent,negative,unused,gcov,source,empty,format \
@@ -57,25 +66,25 @@ jobs:
     - name: Coverage to job summary
       run: |
         {
-          echo "## Покрытие кода (GoogleTest)"
+          echo "## Покрытие кода (GoogleTest) — ${{ matrix.lab }}"
           echo '```'
-          cat lab1/build/coverage_summary.txt
+          cat ${{ matrix.lab }}/build/coverage_summary.txt
           echo '```'
         } >> "$GITHUB_STEP_SUMMARY"
 
     - name: Generate HTML coverage report
       run: |
-        genhtml lab1/build/coverage_clean.info \
-          --output-directory lab1/build/coverage_final \
+        genhtml ${{ matrix.lab }}/build/coverage_clean.info \
+          --output-directory ${{ matrix.lab }}/build/coverage_final \
           --ignore-errors mismatch,inconsistent,negative,unused,source,empty,format
 
     - name: Upload coverage report
       uses: actions/upload-artifact@v4
       with:
-        name: coverage-report
-        path: lab1/build/coverage_final
+        name: coverage-report-${{ matrix.lab }}
+        path: ${{ matrix.lab }}/build/coverage_final
 
-  release-windows:
+  release-windows-lab1:
     name: Release lab1 (Windows .exe)
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: windows-latest
@@ -98,3 +107,27 @@ jobs:
           name: Lab 1 Release
           files: lab1/build-release/lab1_app.exe
           body: Лабораторная работа №1 (lab1).
+
+  release-windows-lab2:
+    name: Release lab2 (Windows .exe)
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-ninja
+
+      - name: Build lab2_app.exe (static)
+        shell: msys2 {0}
+        run: |
+          cmake -S lab2 -B lab2/build-release -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_CXX_FLAGS="-O2 -static" -DCMAKE_EXE_LINKER_FLAGS="-static"
+          cmake --build lab2/build-release --target lab2_app
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: Lab 2 Release
+          files: lab2/build-release/lab2_app.exe
+          body: Лабораторная работа №2 (lab2).

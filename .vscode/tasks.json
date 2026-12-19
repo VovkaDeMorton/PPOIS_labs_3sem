@@ -1,0 +1,90 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "lab2: configure (CMake)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S",
+                "${workspaceFolder}/lab2",
+                "-B",
+                "${workspaceFolder}/lab2/build",
+                "-G",
+                "Ninja",
+                "-DCMAKE_CXX_COMPILER=g++",
+                "-DCMAKE_BUILD_TYPE=Debug"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/lab2",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        },
+        {
+            "label": "lab2: build (CMake)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build",
+                "${workspaceFolder}/lab2/build"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}/lab2",
+                "env": {
+                    "PATH": "C:\\msys64\\ucrt64\\bin;C:\\msys64\\usr\\bin;${env:PATH}"
+                }
+            },
+            "dependsOn": "lab2: configure (CMake)",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "lab2: run app",
+            "type": "shell",
+            "command": "${workspaceFolder}/lab2/build/lab2_app.exe",
+            "options": {
+                "cwd": "${workspaceFolder}/lab2"
+            },
+            "dependsOn": "lab2: build (CMake)",
+            "problemMatcher": []
+        },
+        {
+            "label": "lab2: run tests",
+            "type": "shell",
+            "command": "${workspaceFolder}/lab2/build/lab2_tests.exe",
+            "options": {
+                "cwd": "${workspaceFolder}/lab2"
+            },
+            "dependsOn": "lab2: build (CMake)",
+            "problemMatcher": []
+        },
+        {
+            "type": "cppbuild",
+            "label": "C/C++: gcc.exe build active file (lab2, only syntax)",
+            "command": "C:\\msys64\\ucrt64\\bin\\g++.exe",
+            "args": [
+                "-fdiagnostics-color=always",
+                "-g",
+                "-std=c++17",
+                "-I${workspaceFolder}/lab2/include",
+                "-fsyntax-only",
+                "${file}"
+            ],
+            "options": {
+                "cwd": "${fileDirname}"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Проверка синтаксиса активного файла с include-путями lab2. Для полной сборки используйте задачу 'lab2: build (CMake)'."
+        }
+    ]
+}

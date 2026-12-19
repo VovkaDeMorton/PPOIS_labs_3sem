@@ -1,0 +1,26 @@
+var searchData=
+[
+  ['readdouble_0',['readDouble',['../main_8cpp.html#a69cc17c257b137e911733e4da98484b5',1,'main.cpp']]],
+  ['readint_1',['readInt',['../main_8cpp.html#ac9b7c5914fb8e84effbbea2fff53e307',1,'main.cpp']]],
+  ['readmenuchoice_2',['readMenuChoice',['../main_8cpp.html#a85f20e9062962e0fb84e575bb4a3e804',1,'main.cpp']]],
+  ['readstring_3',['readString',['../main_8cpp.html#ac4dcaf6b87a419926796b702a8d2bd74',1,'main.cpp']]],
+  ['receipt_4',['Receipt',['../class_receipt.html#a5fdb3427b555448c97945a9068b2fe70',1,'Receipt']]],
+  ['receiptitem_5',['ReceiptItem',['../class_receipt_item.html#a11cb4a7b17f8ee320945138b06c82e85',1,'ReceiptItem']]],
+  ['receivedelivery_6',['receiveDelivery',['../class_warehouse_worker.html#a7e85dd6c2d61bb923c9867c27a26bcd2',1,'WarehouseWorker']]],
+  ['redeempoints_7',['redeemPoints',['../class_loyalty_card.html#a10cc61c563fb0fc58b2d64372cbbd4a4',1,'LoyaltyCard']]],
+  ['refrigerator_8',['Refrigerator',['../class_refrigerator.html#a91bfcbdefab5e595cb6a6c109bdbad8f',1,'Refrigerator']]],
+  ['registercard_9',['registerCard',['../class_loyalty_program.html#a76477fca9d986c77ba2ac962161ce1ab',1,'LoyaltyProgram']]],
+  ['removeproduct_10',['removeProduct',['../class_product_category.html#a92b23869e1b9ab77649f53a603d50838',1,'ProductCategory']]],
+  ['renew_11',['renew',['../class_supplier_contract.html#a6585e1d5f0148288534143eabaf8b080',1,'SupplierContract::renew()'],['../class_license.html#a2bdfb6dcd04824d05e488d442594db56',1,'License::renew()']]],
+  ['reportsmenu_12',['reportsMenu',['../main_8cpp.html#a265bc6fa88f477a9c5fe1a0e5b81b429',1,'main.cpp']]],
+  ['requiresauthorization_13',['requiresAuthorization',['../class_payment_method.html#a7e8c3683e2c4f14a476a8a5151ff5bc2',1,'PaymentMethod']]],
+  ['reservestock_14',['reserveStock',['../class_warehouse.html#aa2f5c4061a1749e2203e046e845ed203',1,'Warehouse']]],
+  ['reset_15',['reset',['../class_scanner.html#aec4b0d47fa6875c266c44bd931e12b06',1,'Scanner']]],
+  ['resolve_16',['resolve',['../class_complaint.html#a998c2ca2fdeffaa599ecf42ed8cbeedd',1,'Complaint']]],
+  ['return_17',['Return',['../class_return.html#ae177344f1837485e9c0568595f22850c',1,'Return']]],
+  ['revenue_18',['revenue',['../class_analytics.html#ad0fd8c8a783ccf0565589f76279272be',1,'Analytics']]],
+  ['review_19',['Review',['../class_review.html#ac85e3457f7888bba03466f4fd13c9214',1,'Review']]],
+  ['reviewsalesreport_20',['reviewSalesReport',['../class_store_director.html#af184d1155fac2936e80b257662018e1d',1,'StoreDirector']]],
+  ['rolemenu_21',['roleMenu',['../main_8cpp.html#a93435319770c4eecdfc02d7e07a46d79',1,'main.cpp']]],
+  ['rollback_22',['rollback',['../class_transaction.html#a000e4f0882139eb8470f7472ca14a24e',1,'Transaction']]]
+];
