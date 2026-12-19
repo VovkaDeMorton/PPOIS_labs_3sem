@@ -27,10 +27,22 @@ jobs:
     - name: Install dependencies
       run: |
         sudo apt-get update
-        sudo apt-get install -y cmake g++ libgtest-dev lcov
+        sudo apt-get install -y cmake g++ libgtest-dev lcov cppcheck
 
     - name: Configure CMake
       run: cmake -S ${{ matrix.lab }} -B ${{ matrix.lab }}/build
+
+    - name: Static analysis (cppcheck)
+      run: |
+        cppcheck --enable=warning,style,performance,portability \
+          --std=c++17 --inline-suppr --error-exitcode=1 \
+          --suppress=missingIncludeSystem --suppress=unusedFunction \
+          --suppress=useStlAlgorithm --suppress=constParameterCallback \
+          --suppress=passedByValue --suppress=duplInheritedMember \
+          --suppress=constVariablePointer --suppress=constParameterReference \
+          --suppress=noExplicitConstructor --suppress=returnByReference \
+          --suppress=throwInEntryPoint --suppress=functionStatic \
+          -I ${{ matrix.lab }}/include ${{ matrix.lab }}/src
 
     - name: Build
       run: cmake --build ${{ matrix.lab }}/build
